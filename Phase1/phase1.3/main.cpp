@@ -4,6 +4,16 @@
 
 
 int main() {
+
+    struct Client {
+        char authenticated;
+        char connected;
+        int fd;
+    };
+
+    std::cout << "Size of Client struct: " << sizeof(Client) << " bytes" << std::endl;
+    std::cout << "Align of connected: " << alignof(Client) << " bytes" << std::endl;
+
     while(true){
         std::cout << "Enter operation (ADD, SUB, MUL, DIV, AND, OR, XOR) or EXIT to quit: ";
         std::string op;
