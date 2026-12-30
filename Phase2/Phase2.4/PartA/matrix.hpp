@@ -17,10 +17,14 @@ public:
 
     Matrix(int rows, int cols);
 
+    
     void read();
     void print() const;
     int get(int row, int col) const;
     void set(int row, int col, int value);
     long long sum() const;
     Matrix transpose() const;
+    Matrix operator+(const Matrix& other) const;
+    Matrix operator-(const Matrix& other) const;
+    Matrix operator*(const Matrix& other) const;
 };

@@ -5,45 +5,96 @@
 #include "matrix.hpp"
 
 int main() {
-    int rows, cols;
+    int row1, col1;
 
     std::cout << "Enter rows and columns: ";
-    std::cin >> rows >> cols;
+    std::cin >> row1 >> col1;
 
     if (std::cin.fail()) {
         std::cerr << "Invalid input. Please enter integers.\n";
         return 1;
     }
 
-    if (rows <= 0 || cols <= 0) {
+    if (row1 <= 0 || col1 <= 0) {
         std::cerr << "Rows and columns must be positive integers.\n";
         return 1;
     }
 
-    if (rows > std::numeric_limits<int>::max() / cols) {
+    if (row1 > std::numeric_limits<int>::max() / col1) {
         std::cerr << "Matrix size exceeds maximum allowed size.\n";
         return 1;
     }
 
-    Matrix matrix(rows, cols);
-
+    Matrix matrix(row1, col1);
     matrix.read();
 
-    std::cout << "Original Matrix:\n";
+    std::cout << "Matrix A:\n";
     matrix.print();
 
-    std::cout << "Sum: " << matrix.sum() << '\n';
+    int row2, col2;
+    std::cout << "Enter rows and columns for second matrix: ";
+    std::cin >> row2 >> col2;
 
-    Matrix transposedMatrix = matrix.transpose();
+    if (std::cin.fail()) {
+        std::cerr << "Invalid input. Please enter integers.\n";
+        return 1;
+    }
 
-    std::cout << "Transposed Matrix:\n";
-    transposedMatrix.print();
+    if (row2 <= 0 || col2 <= 0) {
+        std::cerr << "Rows and columns must be positive integers.\n";
+        return 1;
+    }
 
-    auto newMatrix = transposedMatrix;
+    if (row2 > std::numeric_limits<int>::max() / col2) {
+        std::cerr << "Matrix size exceeds maximum allowed size.\n";
+        return 1;
+    }
 
-    auto newMatrix2 = newMatrix.transpose();
-    
-    newMatrix2.print();
+    Matrix matrix2(row2, col2);
+    matrix2.read();
+
+    std::cout << "Matrix B:\n";
+    matrix2.print();
+
+    try {
+        Matrix sumMatrix = matrix + matrix2;
+        std::cout << "Sum of A and B:\n";
+        sumMatrix.print();
+    } catch (const std::invalid_argument& e) {
+        std::cerr << "Error adding matrices: " << e.what() << '\n';
+    }
+
+    try {
+        Matrix diffMatrix = matrix - matrix2;
+        std::cout << "Difference of A and B:\n";
+        diffMatrix.print();
+    } catch (const std::invalid_argument& e) {
+        std::cerr << "Error subtracting matrices: " << e.what() << '\n';
+    }
+
+    try {
+        Matrix productMatrix = matrix * matrix2;
+        std::cout << "Product of A and B:\n";
+        productMatrix.print();
+    } catch (const std::invalid_argument& e) {
+        std::cerr << "Error multiplying matrices: " << e.what() << '\n';
+    }
+
+    try {
+        Matrix transposedMatrix = matrix.transpose();
+        std::cout << "Transposed Matrix A:\n";
+        transposedMatrix.print();
+    } catch (const std::exception& e) {
+        std::cerr << "Error transposing matrix: " << e.what() << '\n';
+    }
+
+    try {
+        Matrix transposedMatrix2 = matrix2.transpose();
+        std::cout << "Transposed Matrix B:\n";
+        transposedMatrix2.print();
+    } catch (const std::exception& e) {
+        std::cerr << "Error transposing matrix: " << e.what() << '\n';
+    }
 
 
     return 0;

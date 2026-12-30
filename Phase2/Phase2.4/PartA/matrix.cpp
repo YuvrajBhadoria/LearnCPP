@@ -80,6 +80,60 @@ long long Matrix::sum() const {
     return total;
 }
 
+Matrix Matrix::operator+(const Matrix& other) const {
+    if (rows != other.rows || cols != other.cols) {
+        throw std::invalid_argument("Matrix dimensions must match for addition");
+    }
+
+    Matrix result(rows, cols);
+
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            result.set(i, j, get(i, j) + other.get(i, j));
+        }
+    }
+
+    return result;
+}
+
+Matrix Matrix::operator-(const Matrix& other) const {
+    if (rows != other.rows || cols != other.cols) {
+        throw std::invalid_argument("Matrix dimensions must match for subtraction");
+    }
+
+    Matrix result(rows, cols);
+
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            result.set(i, j, get(i, j) - other.get(i, j));
+        }
+    }
+
+    return result;
+}
+
+Matrix Matrix::operator*(const Matrix& other) const {
+    if (cols != other.rows) {
+        throw std::invalid_argument("Matrix dimensions must match for multiplication");
+    }
+
+    Matrix result(rows, other.cols);
+
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < other.cols; j++) {
+            int sum = 0;
+
+            for (int k = 0; k < cols; k++) {
+                sum += get(i, k) * other.get(k, j);
+            }
+
+            result.set(i, j, sum);
+        }
+    }
+
+    return result;
+}
+
 Matrix Matrix::transpose() const {
     Matrix transposedMatrix(cols, rows);
 
