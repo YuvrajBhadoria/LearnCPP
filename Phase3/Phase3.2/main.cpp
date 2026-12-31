@@ -44,6 +44,27 @@ int main() {
     C.printBuffer();
     std::cout << std::endl;
 
+
+    long double sum = C.reduce([](float x , float y) {
+        return x + y;
+    }, 0.0f);
+    std::cout << "Sum of elements in C: " << sum << std::endl;
+
+
+    float maxVal = C.reduce([](float x , float y) {
+        return x > y ? x : y;
+    }, std::numeric_limits<float>::lowest());
+    std::cout << "Max value in C: " << maxVal << std::endl;
+
+    float minVal = C.reduce([](float x , float y) {
+        return x < y ? x : y;
+    }, std::numeric_limits<float>::max());
+    std::cout << "Min value in C: " << minVal << std::endl;
+
+    float avgVal = C.reduce([](float x , float y) {
+        return x + y;
+    }, 0.0f) / static_cast<float>(C.getSize());
+    std::cout << "Average value in C: " << avgVal << std::endl;
     
     // Square every element
     C.apply([](float x) {

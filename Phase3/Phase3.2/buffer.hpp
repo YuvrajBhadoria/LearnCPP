@@ -21,9 +21,10 @@ public:
     void printBuffer() const;
     void scaleBuffer(float factor,int startIndex,int endIndex);
     void modifyBuffer(int index, float newValue);
-    
-    void apply(const std::function<float(float)>& operation);
+    int getSize() const { return size; }
 
+    float reduce(const std::function<float(float, float)>& operation, float initialValue);
+    void apply(const std::function<float(float)>& operation);
     void applyRange(
         const std::function<float(float)>& operation,
         int startIndex,

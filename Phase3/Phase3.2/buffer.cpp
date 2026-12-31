@@ -1,7 +1,6 @@
 #include "buffer.hpp"
 #include <iostream>
 #include <stdexcept>
-#include <limits>
 #include <algorithm>  // std::copy, std::copy_n    // std::move
 #include <new>        // std::bad_alloc
 
@@ -95,6 +94,14 @@ void Buffer::scaleBuffer(float factor,int startIndex,int endIndex) {
     }
 }
 
+float Buffer::reduce(const std::function<float(float, float)>& operation, float initialValue) {
+    float result = initialValue;
+    for(int i = 0; i < size; ++i) {
+        result = operation(result, data[i]);
+    }
+    return result;
+}
+
 void Buffer::apply(
     const std::function<float(float)>& operation
 ) {
@@ -116,17 +123,13 @@ void Buffer::applyRange(
 
     std::span<float> view(
         data + startIndex,
-        endIndex - startIndex + 1
+        std::span<float>::size_type(endIndex - startIndex + 1)
     );
 
     for (float& value : view) {
         value = operation(value);
     }
 }
-
-
-
-
 
 Buffer::~Buffer() {
     delete[] data;
