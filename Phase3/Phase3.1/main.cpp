@@ -26,6 +26,9 @@ Value parseValue(
     const std::string& type,
     const std::string& input
 ) {
+    //could have used stoi() and stof() but isstringstream is more 
+    //flexible when parsing multiple values
+
     std::istringstream stream(input);
 
     if (type == "INT") {
@@ -101,7 +104,7 @@ int main() {
     std::unordered_map<std::string, Command> commands = {
 
         {
-            "SET", [&]() {
+            "SET", [&storage]() {
                 std::string key = readInput("Enter key: ");
 
                 std::string type = readInput(
@@ -119,7 +122,7 @@ int main() {
         },
 
         {
-            "GET", [&]() {
+            "GET", [&storage]() {
                 std::string key = readInput("Enter key: ");
 
                 std::optional<Value> result = storage->GET(key);
@@ -138,7 +141,7 @@ int main() {
         },
 
         {
-            "DEL", [&]() {
+            "DEL", [&storage]() {
                 std::string key = readInput("Enter key: ");
 
                 storage->DEL(key);
@@ -148,7 +151,7 @@ int main() {
         },
 
         {
-            "EXIT", [&]() {
+            "EXIT", [&running]() {
                 running = false;
 
                 std::cout << "Exiting...\n";
@@ -186,3 +189,4 @@ int main() {
 
     return 0;
 }
+
